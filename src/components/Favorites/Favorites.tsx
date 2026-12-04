@@ -12,6 +12,7 @@ export function Favorites() {
     const { settings } = useSettings();
     const [items, setItems] = useState<Story[] | null>(null);
     const [errorMessage, setErrorMessage] = useState('');
+    const [failedCount, setFailedCount] = useState(0);
 
     // Favorites are fetched once per visit; un-starring here hides the story without refetching.
     useEffect(() => {
@@ -25,6 +26,7 @@ export function Favorites() {
                 setErrorMessage('Could not load favorite stories.');
             } else {
                 setItems(stories);
+                setFailedCount(results.length - stories.length);
             }
         });
         return () => { cancelled = true; };
@@ -38,7 +40,13 @@ export function Favorites() {
             {!items && !errorMessage && <Loader />}
             {!items && errorMessage !== '' && <ErrorMessage message={errorMessage} />}
 
-            {visibleItems && visibleItems.length === 0 && (
+            {failedCount > 0 && (
+                <p className="favorites-notice">
+                    {failedCount} saved {failedCount === 1 ? 'story' : 'stories'} could not be loaded.
+                </p>
+            )}
+
+            {visibleItems && visibleItems.length === 0 && failedCount === 0 && (
                 <p className="favorites-empty">
                     No favorites yet. Tap the ☆ next to a story to save it here.
                 </p>
