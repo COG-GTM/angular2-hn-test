@@ -29,6 +29,15 @@ export async function fetchItemContent(id: number): Promise<Story> {
     return story;
 }
 
+// Fetches only the item itself, without the extra poll-option requests, for list rows.
+export async function fetchItemSummary(id: number): Promise<Story> {
+    const res = await fetch(`${baseUrl}/item/${id}`);
+    if (!res.ok) {
+        throw new Error(`Failed to load item ${id}`);
+    }
+    return res.json();
+}
+
 export async function fetchPollContent(id: number): Promise<PollResult> {
     const res = await fetch(`${baseUrl}/item/${id}`);
     return res.json();
