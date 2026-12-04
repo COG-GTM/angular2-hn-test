@@ -103,6 +103,7 @@ h1 {
 
   @media #{$mobile-only} {
     margin-left: 60px;
+    max-width: calc(100% - 120px);
   }
 
   a {

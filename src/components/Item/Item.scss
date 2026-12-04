@@ -66,3 +66,18 @@ p {
   .item-details {
     padding: 10px;
   }
+
+  .favorite-toggle {
+    background: none;
+    border: none;
+    padding: 0 6px 0 0;
+    font-size: 18px;
+    line-height: 1;
+    vertical-align: middle;
+    cursor: pointer;
+    opacity: 0.6;
+
+    &:hover, &.active {
+      opacity: 1;
+    }
+  }

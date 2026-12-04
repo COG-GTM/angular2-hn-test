@@ -4,6 +4,7 @@ import { useSettings } from './context/SettingsContext';
 import { Header } from './components/Header/Header';
 import { Footer } from './components/Footer/Footer';
 import { Feed } from './components/Feed/Feed';
+import { Favorites } from './components/Favorites/Favorites';
 import { Loader } from './components/Loader/Loader';
 import './App.scss';
 
@@ -47,6 +48,7 @@ export function App() {
                 <Route path="/show/:page" element={<Feed feedType="show" />} />
                 <Route path="/ask/:page" element={<Feed feedType="ask" />} />
                 <Route path="/jobs/:page" element={<Feed feedType="jobs" />} />
+                <Route path="/favorites" element={<Favorites />} />
                 <Route path="/item/:id" element={<ItemDetails />} />
                 <Route path="/user/:id" element={<UserProfile />} />
             </Route>
