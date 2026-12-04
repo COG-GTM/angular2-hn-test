@@ -72,6 +72,17 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         };
     }, []);
 
+    // Keep favorites in sync when another tab changes them, so this tab doesn't overwrite them.
+    useEffect(() => {
+        const handleStorage = (event: StorageEvent) => {
+            if (event.key === 'favorites') {
+                setSettings(prev => ({ ...prev, favorites: event.newValue ? JSON.parse(event.newValue) : [] }));
+            }
+        };
+        window.addEventListener('storage', handleStorage);
+        return () => window.removeEventListener('storage', handleStorage);
+    }, []);
+
     const toggleSettings = useCallback(() => {
         setSettings(prev => ({ ...prev, showSettings: !prev.showSettings }));
     }, []);
