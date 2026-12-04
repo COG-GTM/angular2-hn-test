@@ -9,14 +9,29 @@ interface ItemProps {
 }
 
 export function Item({ item }: ItemProps) {
-    const { settings } = useSettings();
+    const { settings, toggleFavorite } = useSettings();
 
     const hasUrl = item.url && item.url.indexOf('http') === 0;
+    const isFavorite = settings.favorites.includes(item.id);
+
+    const favoriteButton = (
+        <button
+            type="button"
+            className={'favorite-toggle' + (isFavorite ? ' active' : '')}
+            onClick={() => toggleFavorite(item.id)}
+            aria-pressed={isFavorite}
+            aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+            title={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+        >
+            {isFavorite ? '★' : '☆'}
+        </button>
+    );
 
     return (
         <div style={{ marginBottom: settings.listSpacing + 'px' }}>
             {hasUrl ? (
                 <p>
+                    {favoriteButton}
                     <a
                         className="title"
                         style={{ fontSize: settings.titleFontSize + 'px' }}
@@ -30,6 +45,7 @@ export function Item({ item }: ItemProps) {
                 </p>
             ) : (
                 <p>
+                    {favoriteButton}
                     <Link
                         className="title"
                         style={{ fontSize: settings.titleFontSize + 'px' }}

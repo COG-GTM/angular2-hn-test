@@ -8,6 +8,7 @@ interface SettingsContextType {
     setTheme: (theme: string) => void;
     setFont: (fontSize: string) => void;
     setSpacing: (listSpace: string) => void;
+    toggleFavorite: (id: number) => void;
 }
 
 const SettingsContext = createContext<SettingsContextType | null>(null);
@@ -31,6 +32,9 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         listSpacing: localStorage.getItem('listSpacing')
             ? localStorage.getItem('listSpacing')!
             : '0',
+        favorites: localStorage.getItem('favorites')
+            ? JSON.parse(localStorage.getItem('favorites')!)
+            : [],
     }));
 
     // Initialize theme
@@ -104,8 +108,20 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         });
     }, []);
 
+    const toggleFavorite = useCallback((id: number) => {
+        setSettings(prev => {
+            const favorites = prev.favorites.includes(id)
+                ? prev.favorites.filter(favoriteId => favoriteId !== id)
+                : [...prev.favorites, id];
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            return { ...prev, favorites };
+        });
+    }, []);
+
     return (
-        <SettingsContext.Provider value={{ settings, toggleSettings, toggleOpenLinksInNewTab, setTheme, setFont, setSpacing }}>
+        <SettingsContext.Provider
+            value={{ settings, toggleSettings, toggleOpenLinksInNewTab, setTheme, setFont, setSpacing, toggleFavorite }}
+        >
             {children}
         </SettingsContext.Provider>
     );
